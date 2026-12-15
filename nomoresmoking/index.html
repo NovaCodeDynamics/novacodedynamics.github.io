@@ -17,37 +17,38 @@
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://novacodedynamics.github.io/nomoresmoking/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css">
-  <script>
-    const requested = new URLSearchParams(location.search).get("lang");
-    document.documentElement.lang = ["tr", "en"].includes(requested)
-      ? requested : navigator.language.toLowerCase().startsWith("tr") ? "tr" : "en";
-  </script>
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main>
     <div class="landscape">
       <header class="wrap">
         <div class="brand"><img src="icon.webp" alt="" width="46" height="46">No More Smoking</div>
-        <nav aria-label="Dil / Language">
-          <a href="?lang=tr" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>
-          <a href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a>
-        </nav>
+        <label class="language" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span aria-hidden="true">TR</span>
+          <select aria-label="Dil">
+            <option lang="tr" value="tr">Türkçe</option>
+            <option lang="en" value="en">English</option>
+            <option lang="es-419" value="es">Español (Latinoamérica)</option>
+            <option lang="pt-BR" value="pt">Português (Brasil)</option>
+            <option lang="de-DE" value="de">Deutsch</option>
+            <option lang="fr-FR" value="fr">Français</option>
+          </select>
+        </label>
       </header>
 
       <div class="hero wrap">
         <div class="intro">
-          <h1 lang="tr">Sigarayı bırak.<br><em>Kendi hızında.</em></h1>
-          <h1 lang="en">Quit smoking.<br><em>At your pace.</em></h1>
-          <p lang="tr">Bugün bırak ya da adım adım azalt. Sigarasız geçen zamanı takip et, zor anlarda nefes egzersizlerini dene.</p>
-          <p lang="en">Quit today or cut down gradually. Track your smoke-free time and try a breathing exercise when cravings hit.</p>
+          <h1><span data-copy="headline">Sigarayı bırak.</span><br><em data-copy="pace">Kendi hızında.</em></h1>
+          <p data-copy="description">Bugün bırak ya da adım adım azalt. Sigarasız geçen zamanı takip et, zor anlarda nefes egzersizlerini dene.</p>
           <div class="download">
             <a class="store" href="https://apps.apple.com/app/id6757434482">
-              <img lang="tr" src="store-tr.svg" alt="App Store’dan indir">
-              <img lang="en" src="store-en.svg" alt="Download on the App Store">
+              <img src="store-tr.svg" alt="App Store’dan indir">
             </a>
-            <small lang="tr">iPhone için<br><span>Uygulama içi satın alımlar</span></small>
-            <small lang="en">For iPhone<br><span>In-app purchases</span></small>
+            <small><span data-copy="device">iPhone için</span><br><span data-copy="purchases">Uygulama içi satın alımlar</span></small>
           </div>
         </div>
 
@@ -81,26 +82,23 @@
     <div class="features wrap">
       <section>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></svg>
-        <div lang="tr"><h2>Sigarasız geçen zaman</h2><p>Son sigarandan bu yana geçen günleri, saatleri ve dakikaları gör.</p></div>
-        <div lang="en"><h2>Smoke-free time</h2><p>See the days, hours and minutes since your last cigarette.</p></div>
+        <div><h2 data-copy="time">Sigarasız geçen zaman</h2><p data-copy="timeText">Son sigarandan bu yana geçen günleri, saatleri ve dakikaları gör.</p></div>
       </section>
       <section>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-5h5v-5h5V5h6M4 20h16M4 10l6-6m-5 0h5v5"/></svg>
-        <div lang="tr"><h2>Kademeli azaltma</h2><p>Günlük hedefini belirle. İçtiğin her sigarayı kaydet ve ilerlemeni gör.</p></div>
-        <div lang="en"><h2>Gradual reduction</h2><p>Set a daily target, log each cigarette and see how your habits change.</p></div>
+        <div><h2 data-copy="plan">Kademeli azaltma</h2><p data-copy="planText">Günlük hedefini belirle. İçtiğin her sigarayı kaydet ve ilerlemeni gör.</p></div>
       </section>
       <section>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h8a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></svg>
-        <div lang="tr"><h2>Nefes egzersizleri</h2><p>Canın sigara çektiğinde Hızlı SOS’u aç ve ekrandaki ritimle nefes al.</p></div>
-        <div lang="en"><h2>Guided breathing</h2><p>When a craving hits, open Quick SOS and breathe along with the guide.</p></div>
+        <div><h2 data-copy="breathing">Nefes egzersizleri</h2><p data-copy="breathingText">Canın sigara çektiğinde Hızlı SOS’u aç ve ekrandaki ritimle nefes al.</p></div>
       </section>
     </div>
   </main>
   <footer class="wrap">
     <span>NovaCode Dynamics</span>
-    <a href="https://novacodedynamics.github.io/nomoresmoking-privacy/"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a>
-    <a href="mailto:support@novacodedynamics.com"><span lang="tr">Destek</span><span lang="en">Support</span></a>
+    <a href="https://novacodedynamics.github.io/nomoresmoking-privacy/"><span data-copy="privacy">Gizlilik politikası</span></a>
+    <a href="mailto:support@novacodedynamics.com"><span data-copy="support">Destek</span></a>
   </footer>
-  <script src="preview.js"></script>
+  <script src="preview.js?v=2"></script>
 </body>
 </html>

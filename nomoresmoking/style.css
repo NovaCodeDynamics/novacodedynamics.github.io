@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-[hidden], html[lang="en"] body [lang="tr"]:not(a), html[lang="tr"] body [lang="en"]:not(a) { display: none; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: #f9fcf9;
@@ -14,16 +14,44 @@ a:focus-visible, button:focus-visible { outline: 3px solid #096e63; outline-offs
 .landscape {
   background: #e4f5e5 url("dawn.webp") center bottom / 100% 100% no-repeat;
 }
-header, .brand, nav, footer, .hero, .features, section {
+header, .brand, .language, footer, .hero, .features, section {
   display: flex;
   align-items: center;
 }
 header { justify-content: space-between; padding-top: 30px; }
 .brand { gap: 13px; font-size: 22px; font-weight: 720; letter-spacing: -.9px; }
 .brand img { border-radius: 23%; box-shadow: 0 4px 10px #0f513618; }
-nav { padding: 3px; border: 1px solid #0e554a24; background: #ffffff63; border-radius: 40px; }
-nav a { padding: 10px 15px; font-weight: 650; font-size: 13px; border-radius: 30px; }
-nav a[aria-current], nav a:hover { background: #09483e; color: white; }
+.language {
+  position: relative;
+  gap: 8px;
+  padding: 0 15px;
+  min-height: 44px;
+  background: #ffffff80;
+  border: 1px solid #0e554a30;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.language svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.language::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.language:hover { background: white; }
+.language:focus-within { outline: 3px solid #096e63; outline-offset: 3px; }
+.language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
 .hero { justify-content: space-between; padding-block: 18px 56px; }
 .intro { flex: 1; padding-bottom: 94px; }
 h1 {
@@ -33,6 +61,7 @@ h1 {
   font-weight: 710;
   word-spacing: .025em;
 }
+html:is(:lang(es), :lang(pt), :lang(fr), :lang(de)) h1 { font-size: clamp(43px, 5.1vw, 75px); }
 em {
   font: italic 1.06em/1.06 Georgia, "Times New Roman", serif;
   color: #087766;
@@ -168,14 +197,15 @@ footer a:hover { text-decoration: underline; }
   header { padding-top: 18px; }
   .brand { gap: 9px; font-size: clamp(15px, 4.6vw, 20px); letter-spacing: -.65px; }
   .brand img { width: 38px; height: 38px; }
-  nav a { padding: 9px 11px; font-size: 12px; }
+  .language { padding-inline: 12px; font-size: 13px; }
   .hero { flex-direction: column; padding: clamp(32px, 5svh, 56px) 0 51px; gap: 30px; }
   .intro { padding: 0; text-align: center; }
   h1 { font-size: clamp(38px, 12vw, 64px); }
+  html:is(:lang(es), :lang(pt), :lang(fr), :lang(de)) h1 { font-size: min(10vw, 57px); }
   .intro p { max-width: 430px; margin: 17px auto 21px; font-size: 16px; text-wrap: balance; line-height: 1.48; }
   .download { flex-direction: column; gap: 8px; }
   small br { display: none; }
-  small span::before { content: " · "; }
+  small span:last-child::before { content: " · "; }
   .store img { height: 50px; }
   small { font-size: 12px; }
   .phone { width: min(58vw, 255px); }
